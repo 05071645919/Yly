@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Word Realms</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" type="image/jpeg" href="assets/icon.jpg" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SPLASH -->
+  <div id="screen-splash" class="screen screen--active">
+    <div class="splash-content">
+      <div class="splash-logo">Word Realms</div>
+      <div class="splash-book"></div>
+      <div class="splash-loading-bar">
+        <div class="splash-loading-fill"></div>
+      </div>
+      <div class="splash-loading-text" data-i18n="loadingText">Yükleniyor...</div>
+    </div>
+  </div>
+
+  <!-- LEVEL SCREEN -->
+  <div id="screen-level" class="screen">
+    <div class="top-bar">
+      <div class="game-title">Word Realms</div>
+      <button id="btn-settings" class="icon-button" aria-label="Ayarlar">⚙️</button>
+    </div>
+    <div class="level-center">
+      <div class="level-stone" id="level-stone">
+        <div class="level-label" data-i18n="levelLabel">Bölüm</div>
+        <div class="level-number" id="level-number">1</div>
+        <button id="btn-level-continue" class="btn-primary" data-i18n="continue">Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="top-bar top-bar--game">
+      <button id="btn-back-to-level" class="icon-button" aria-label="Geri">←</button>
+      <div class="game-title-small">Word Realms</div>
+      <button id="btn-settings-game" class="icon-button" aria-label="Ayarlar">⚙️</button>
+    </div>
+
+    <!-- Arkadaki bambulu tema -->
+    <div class="game-bg"></div>
+
+    <!-- Üstte kareli bulmaca alanı -->
+    <div class="board-wrapper">
+      <div id="board-grid" class="board-grid"></div>
+    </div>
+
+    <!-- Ortada anlam kutusu -->
+    <div class="center-panel">
+      <div class="definition-title" data-i18n="foundMeaningTitle">Bulunan kelimenin anlamı</div>
+      <div class="definition-box" id="definition-box">
+        Kelimeyi bulduğunda anlamı burada görünecek.
+      </div>
+    </div>
+
+    <!-- Altta harf çarkı -->
+    <div class="wheel-wrapper">
+      <div id="letter-wheel" class="letter-wheel"></div>
+      <div class="current-word" id="current-word"></div>
+      <div class="wheel-actions">
+        <button id="btn-submit-word" class="btn-primary" data-i18n="submitWord">Onayla</button>
+        <button id="btn-clear-word" class="btn-secondary" data-i18n="clearWord">Sil</button>
+      </div>
+    </div>
+
+    <!-- Ekstra kelimeler butonu -->
+    <button id="btn-extra-words" class="extra-words-button" data-i18n="extraWordsBtn">
+      Bulunan Kelimeler
+    </button>
+  </div>
+
+  <!-- EXTRA WORDS PANEL -->
+  <div id="panel-extra-words" class="overlay hidden">
+    <div class="overlay-backdrop"></div>
+    <div class="overlay-card">
+      <div class="overlay-header">
+        <span data-i18n="extraWordsTitle">Bulunan Ekstra Kelimeler</span>
+        <button id="btn-extra-close" class="icon-button">✕</button>
+      </div>
+      <ul id="extra-words-list" class="extra-words-list"></ul>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="panel-settings" class="overlay hidden">
+    <div class="overlay-backdrop"></div>
+    <div class="overlay-card settings-card">
+      <div class="overlay-header">
+        <span data-i18n="settingsTitle">Ayarlar</span>
+        <button id="btn-settings-close" class="icon-button">✕</button>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-row">
+          <span data-i18n="music">Müzik</span>
+          <button id="toggle-music" class="toggle-pill"><span class="toggle-thumb"></span></button>
+        </div>
+        <div class="settings-row">
+          <span data-i18n="sound">Ses Efektleri</span>
+          <button id="toggle-sound" class="toggle-pill"><span class="toggle-thumb"></span></button>
+        </div>
+        <div class="settings-row">
+          <span data-i18n="vibration">Titreşim</span>
+          <button id="toggle-vibration" class="toggle-pill"><span class="toggle-thumb"></span></button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-row">
+          <span data-i18n="language">Dil</span>
+          <select id="select-language" class="select-language"></select>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <button id="btn-save-progress" class="btn-primary btn-full" data-i18n="saveProgress">
+          İlerlemeni Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE mavi sihir efekti -->
+  <div id="level-complete-overlay" class="level-complete-overlay hidden">
+    <div class="level-complete-bg"></div>
+    <div class="level-complete-content">
+      <div class="magic-circle"></div>
+      <div id="level-complete-text" class="level-complete-text">Harikasın!</div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
